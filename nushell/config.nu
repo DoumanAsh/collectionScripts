@@ -1,5 +1,37 @@
 # Nushell Config File
 
+# Imagine needing to copy default keybindings to assign new ones...
+let keybindings = (config default).keybindings ++ [
+    # The following bindings with `*system` events require that Nushell has
+    # been compiled with the `system-clipboard` feature.
+    # This should be the case for Windows, macOS, and most Linux distributions
+    # Not available for example on Android (termux)
+    # If you want to use the system clipboard for visual selection or to
+    # paste directly, uncomment the respective lines and replace the version
+    # using the internal clipboard.
+    {
+        name: copy_selection
+        modifier: control_shift
+        keycode: char_c
+        mode: emacs
+        event: { edit: copyselection }
+    }
+    {
+        name: cut_selection
+        modifier: control_shift
+        keycode: char_x
+        mode: emacs
+        event: { edit: cutselection }
+    }
+    {
+        name: select_all
+        modifier: control_shift
+        keycode: char_a
+        mode: emacs
+        event: { edit: selectall }
+    }
+]
+
 # For more information on defining custom themes, see
 # https://www.nushell.sh/book/coloring_and_theming.html
 # And here is the theme collection
@@ -126,34 +158,5 @@ $env.config = {
     float_precision: 2 # the precision for displaying floats in tables
     edit_mode: vi # emacs, vi
 
-    keybindings: [
-        # The following bindings with `*system` events require that Nushell has
-        # been compiled with the `system-clipboard` feature.
-        # This should be the case for Windows, macOS, and most Linux distributions
-        # Not available for example on Android (termux)
-        # If you want to use the system clipboard for visual selection or to
-        # paste directly, uncomment the respective lines and replace the version
-        # using the internal clipboard.
-        {
-            name: copy_selection
-            modifier: control_shift
-            keycode: char_c
-            mode: emacs
-            event: { edit: copyselection }
-        }
-        {
-            name: cut_selection
-            modifier: control_shift
-            keycode: char_x
-            mode: emacs
-            event: { edit: cutselection }
-        }
-        {
-            name: select_all
-            modifier: control_shift
-            keycode: char_a
-            mode: emacs
-            event: { edit: selectall }
-        }
-    ]
+    keybindings: $keybindings
 }
