@@ -76,33 +76,6 @@ if vim.fn.executable('pyrefly') == 1 then
         filetypes = { "python" },
     })
     vim.lsp.enable('pyrefly')
-elseif vim.fn.executable('uv') == 1 then
-    vim.lsp.config('pylsp', {
-        capabilities = capabilities,
-        on_attach = on_attach,
-        single_file_support = true,
-        root_markers = { "pyproject.toml" },
-        filetypes = { "python" },
-        root_dir = vim.fs.root(0, {'.venv'}),
-        cmd = { "uvx", "--from", "python-lsp-server",  "pylsp" },
-        settings = {
-            python = {
-                autoSearchPaths = true,
-                useLibraryCodeForTypes = true,
-            },
-            pylsp = {
-                plugins = {
-                    ruff = {
-                        enabled = true,
-                        formatEnabled = true,
-                        lineLength = 120,
-                    }
-                }
-            }
-        }
-    })
-
-    vim.lsp.enable('pylsp')
 end
 
 -- Rust LSP
@@ -117,9 +90,9 @@ if vim.fn.executable('rust-analyzer') == 1 then
             local root_dir = nil
             if init_params.workspaceFolders and #init_params.workspaceFolders > 0 then
                 root_dir = vim.uri_to_fname(init_params.workspaceFolders[1].uri)
-            elseif params.rootUri then
+            elseif init_params.rootUri then
                 root_dir = vim.uri_to_fname(init_params.rootUri)
-            elseif params.rootPath then
+            elseif init_params.rootPath then
                 root_dir = init_params.rootPath
             end
 
