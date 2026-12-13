@@ -19,7 +19,6 @@ vim.pack.add({
     { src = "https://github.com/rust-lang/rust.vim", branch = "master" },
     { src = "https://github.com/dart-lang/dart-vim-plugin", branch = "master" },
     { src = "https://codeberg.org/ziglang/zig.vim", branch = "master" },
-    { src = "https://github.com/pmizio/typescript-tools.nvim", branch = "master" },
 --LSP
     { src = "https://github.com/neovim/nvim-lspconfig", branch = "master" },
 --Auto-complete
