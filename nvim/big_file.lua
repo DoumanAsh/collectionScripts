@@ -1,6 +1,6 @@
 -- Based on https://github.com/LunarVim/bigfile.nvim/tree/main
 
-local MIN_FILI_SIZE_MB = 2
+local MIN_FILI_SIZE_MB = 5
 local AUGROUP = vim.api.nvim_create_augroup("bigfile", {})
 
 local function disable_heavy_features(buf)
