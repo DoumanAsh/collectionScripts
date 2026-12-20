@@ -365,20 +365,19 @@ if vim.fn.executable('taplo') == 1 then
     vim.lsp.enable('taplo')
 end
 
----Terraform LSP
-if vim.fn.executable('terraform-ls') == 1 then
-    vim.lsp.config('terraformls', {
-        on_attach = on_attach,
-    })
-    vim.lsp.enable('terraformls')
-end
-
 ---Opentofu LSP
 if vim.fn.executable('tofu-ls') == 1 then
     vim.lsp.config('tofu_ls', {
       on_attach = on_attach,
+      filetypes = { 'terraform', 'terraform-vars' },
     })
     vim.lsp.enable('tofu_ls')
+---Terraform LSP as fallback
+elseif vim.fn.executable('terraform-ls') == 1 then
+    vim.lsp.config('terraformls', {
+        on_attach = on_attach,
+    })
+    vim.lsp.enable('terraformls')
 end
 
 ---Nil LSP
