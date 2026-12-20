@@ -244,32 +244,58 @@ if vim.fn.executable('nu') == 1 then
 end
 
 ---Yaml
---- Install node with npm and then:
---- npm install -g yaml-language-server
-vim.lsp.config('yamlls', {
-  on_attach = on_attach,
-  single_file_support = true,
-  silent = true,
-  settings = {
-      yaml = {
-          format = {
-              enable = false
-          },
-          schemas = {
-              ["https://json.schemastore.org/github-workflow.json"] = "/.github/workflows/*",
-              ["https://raw.githubusercontent.com/compose-spec/compose-spec/master/schema/compose-spec.json"] = "compose.y*ml",
-              ["https://raw.githubusercontent.com/ansible/ansible-lint/main/src/ansiblelint/schemas/ansible.json#/$defs/playbook"] = "playbook*/*.y*ml",
-              ["https://raw.githubusercontent.com/ansible/ansible-lint/main/src/ansiblelint/schemas/inventory.json"] = "inventory/*.y*ml",
+if vim.fn.executable('yayamlls') == 1 then
+    --- yayamlls single binary
+    --- https://github.com/home-operations/yayamlls
+    vim.lsp.config('yayamlls', {
+      on_attach = on_attach,
+      cmd = { "yayamlls" },
+      single_file_support = true,
+      silent = true,
+      filetypes = { "yaml" },
+      root_markers = { ".yayamlls.yaml", ".git" },
+      settings = {
+          init_options = {
+              kubernetes = false,
+              schemas = {
+                  ["https://json.schemastore.org/github-workflow.json"] = "/.github/workflows/*",
+                  ["https://raw.githubusercontent.com/compose-spec/compose-spec/master/schema/compose-spec.json"] = "*compose.y*ml",
+                  ["https://raw.githubusercontent.com/ansible/ansible-lint/main/src/ansiblelint/schemas/ansible.json#/$defs/playbook"] = "playbook*/*.y*ml",
+                  ["https://raw.githubusercontent.com/ansible/ansible-lint/main/src/ansiblelint/schemas/inventory.json"] = "inventory/*.y*ml",
+              },
           },
       },
-      redhat = {
-          telemetry = {
-              enabled = false
-          }
+    })
+    vim.lsp.enable('yayamlls')
+elseif vim.fn.executable('yaml-language-server') == 1 then
+    --- Install node with npm and then:
+    --- npm install -g yaml-language-server
+    --- Starting from nvim 0.13 it is pretty slow so prefer yamlls
+    vim.lsp.config('yamlls', {
+      on_attach = on_attach,
+      single_file_support = true,
+      silent = true,
+      settings = {
+          yaml = {
+              format = {
+                  enable = false
+              },
+              schemas = {
+                  ["https://json.schemastore.org/github-workflow.json"] = "/.github/workflows/*",
+                  ["https://raw.githubusercontent.com/compose-spec/compose-spec/master/schema/compose-spec.json"] = "*compose.y*ml",
+                  ["https://raw.githubusercontent.com/ansible/ansible-lint/main/src/ansiblelint/schemas/ansible.json#/$defs/playbook"] = "playbook*/*.y*ml",
+                  ["https://raw.githubusercontent.com/ansible/ansible-lint/main/src/ansiblelint/schemas/inventory.json"] = "inventory/*.y*ml",
+              },
+          },
+          redhat = {
+              telemetry = {
+                  enabled = false
+              }
+          },
       },
-  },
-})
-vim.lsp.enable('yamlls')
+    })
+    vim.lsp.enable('yamlls')
+end
 
 ---Lua
 -- Refer to https://github.com/neovim/nvim-lspconfig/blob/master/doc/configs.md#lua_ls
